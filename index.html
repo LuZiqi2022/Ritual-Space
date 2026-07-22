@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仪式空间 · 全球资源索引</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+SC:wght@300;400;600&family=Space+Mono:wght@400&display=swap');
+
+  :root {
+    --ink: #1a1510;
+    --parchment: #f5f0e8;
+    --gold: #b8930a;
+    --gold-light: #e8d080;
+    --rust: #8b3a1a;
+    --stone: #7a7068;
+    --pale: #ede8dd;
+    --rule: #c8bfaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(184,147,10,0.04) 60px,
+      rgba(184,147,10,0.04) 61px
+    );
+  }
+
+  .header-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 span {
+    display: block;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.5em;
+    font-style: normal;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.25em;
+    margin-top: 0.4rem;
+  }
+
+  .header-desc {
+    max-width: 560px;
+    margin: 1.8rem auto 0;
+    font-size: 0.9rem;
+    color: #a09080;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 2rem 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 2rem;
+  }
+
+  /* ── CARD GRID ── */
+  .cards {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem 1rem;
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    padding: 1.6rem 1.8rem;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    border-left-color: var(--rust);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--stone);
+    text-transform: uppercase;
+    background: var(--pale);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  .card-type.book   { color: var(--rust); background: #f7ede8; }
+  .card-type.web    { color: #2a5a3a; background: #eaf3ed; }
+  .card-type.x      { color: #1a3a6a; background: #eaf0f7; }
+  .card-type.journal { color: #4a2a6a; background: #f0eaf7; }
+
+  .card-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--stone);
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: var(--ink);
+  }
+
+  .card-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--stone);
+    margin-bottom: 0.9rem;
+  }
+
+  .card-purpose {
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: #3a3028;
+    line-height: 1.75;
+  }
+
+  .card-link {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .card-link:hover {
+    color: var(--rust);
+    border-color: var(--rust);
+  }
+
+  /* ── DIMENSION TAGS ── */
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--rule);
+    color: var(--stone);
+    border-radius: 20px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .divider-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #605848;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    max-width: 900px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+  }
+
+  .note-box-inner {
+    background: #f0ebe0;
+    border: 1px solid var(--gold-light);
+    padding: 1.2rem 1.6rem;
+    font-size: 0.85rem;
+    color: var(--stone);
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  .note-box-inner strong {
+    color: var(--rust);
+    font-style: normal;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Global Resource Index · 全球资源索引</div>
+  <h1>
+    Spaces of Assembly & the Sacred
+    <span>仪式空间 · 议事空间 · 宇宙中心</span>
+  </h1>
+  <p class="header-desc">
+    覆盖三个维度：人类最高政治议事空间、国家级宗教仪式空间、古代"宇宙中心"象征学。<br>
+    包含学术书籍、研究网站、专业期刊及 X 账号，按目的与内容详实程度整理。
+  </p>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     PART 1: 政治议事空间
+══════════════════════════════════════════ -->
+
+<div class="section-header">
+  <span class="section-label">Part 01</span>
+  <div class="section-line"></div>
+</div>
+<div class="section-title">政治议事空间 — Parliamentary & Assembly Spaces</div>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍</span>
+      <span class="card-year">2016</span>
+    </div>
+    <h3>Parliament</h3>
+    <div class="card-author">XML（Max Cohen de Lara &amp; David Mulder van der Vegt）</div>
+    <div class="card-purpose">目的：全球193国议会厅横向比较</div>
+    <p>
+      目前唯一系统整理全部联合国193个成员国议会全体会议厅平面图的出版物。耗时六年收集数据，按统一比例绘制所有厅堂，以字典式排列（阿富汗→津巴布韦）。核心发现：全球议会厅形状只有5种原型（半圆形、马蹄形、对面席、教室形、圆形），且自19世纪以来几乎没有改变；民主指数越低的国家，议会厅往往越大。图文极为详实，是这个领域的唯一全集。
+    </p>
+    <div class="card-tags">
+      <span class="tag">政治空间</span>
+      <span class="tag">比较建筑</span>
+      <span class="tag">全球193国</span>
+      <span class="tag">平面图档案</span>
+    </div>
+    <a class="card-link" href="https://www.parliamentbook.com" target="_blank">parliamentbook.com →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type web">网站</span>
+    </div>
+    <h3>parliamentbook.com</h3>
+    <div class="card-author">XML 建筑事务所</div>
+    <div class="card-purpose">目的：议会厅360°虚拟参观数据库</div>
+    <p>
+      《Parliament》书籍的配套网站，提供部分议会厅的360°全景虚拟参观。可直接在线浏览各国议会厅内部空间，是无法实地造访时的最佳替代方案。免费访问，但覆盖的国家数量少于书籍全集。
+    </p>
+    <div class="card-tags">
+      <span class="tag">虚拟参观</span>
+      <span class="tag">360°全景</span>
+      <span class="tag">免费在线</span>
+    </div>
+    <a class="card-link" href="https://www.parliamentbook.com" target="_blank">parliamentbook.com →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type web">网站 / 学术</span>
+    </div>
+    <h3>parliamentbuildings.org</h3>
+    <div class="card-author">UCL Bartlett School of Architecture</div>
+    <div class="card-purpose">目的：议会建筑与政治文化的学术研究平台</div>
+    <p>
+      伦敦大学学院（UCL）建筑学院主导的研究项目，专门研究议会建筑与政治文化的双向关系。包含欧盟国家议会建筑的比较研究论文、空间句法分析，以及议会建筑如何在实践层面影响辩论与决策。比XML更偏学术理论，有同行评审论文。
+    </p>
+    <div class="card-tags">
+      <span class="tag">学术研究</span>
+      <span class="tag">空间句法</span>
+      <span class="tag">欧盟聚焦</span>
+    </div>
+    <a class="card-link" href="https://www.parliamentbuildings.org.uk" target="_blank">parliamentbuildings.org.uk →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type x">X 账号</span>
+    </div>
+    <h3>@xml_architecture</h3>
+    <div class="card-author">XML 建筑事务所（Amsterdam）</div>
+    <div class="card-purpose">目的：《Parliament》作者官方账号，发布议会空间研究动态</div>
+    <p>
+      《Parliament》书籍作者的官方X账号。偶尔发布议会厅相关研究更新、演讲及新项目信息。关注价值在于追踪这个领域最前沿的比较研究动态。活跃度一般，但内容高度垂直。
+    </p>
+    <div class="card-tags">
+      <span class="tag">一手资料</span>
+      <span class="tag">低频高质</span>
+    </div>
+    <a class="card-link" href="https://x.com/xml_architecture" target="_blank">@xml_architecture →</a>
+  </div>
+
+</div>
+
+
+<div class="divider"><span class="divider-mark">✦</span></div>
+
+
+<!-- ═══════════════════════════════════════
+     PART 2: 宗教仪式空间
+══════════════════════════════════════════ -->
+
+<div class="section-header">
+  <span class="section-label">Part 02</span>
+  <div class="section-line"></div>
+</div>
+<div class="section-title">宗教仪式空间 — Sacred & Ritual Spaces</div>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍</span>
+      <span class="card-year">1957</span>
+    </div>
+    <h3>The Sacred and the Profane<br><small style="font-weight:300;font-size:0.85em">《神圣与世俗》</small></h3>
+    <div class="card-author">Mircea Eliade</div>
+    <div class="card-purpose">目的：建立"神圣空间"的哲学基础框架</div>
+    <p>
+      这个领域所有研究的理论原点。Eliade提出：人类从史前开始就把空间划分为"神圣"与"世俗"两种，神圣空间是宇宙的中心（Axis Mundi），是天与地的连接点。万神庙、天坛、麦加大清真寺、联合国大厅——理解这些空间为何被如此设计，都要从这本书出发。学术性强，但有中译本，可读性高。
+    </p>
+    <div class="card-tags">
+      <span class="tag">理论基础</span>
+      <span class="tag">比较宗教</span>
+      <span class="tag">Axis Mundi</span>
+      <span class="tag">有中译本</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍（百科全书）</span>
+      <span class="card-year">2011 第2版</span>
+    </div>
+    <h3>Encyclopedia of Sacred Places<br><small style="font-weight:300;font-size:0.85em">《神圣地点百科全书》</small></h3>
+    <div class="card-author">Norbert C. Brockman（ABC-CLIO出版）</div>
+    <div class="card-purpose">目的：全球宗教圣地的最完整参考书</div>
+    <p>
+      两卷本，覆盖全球主要宗教传统中的圣祠、神庙、圣地和朝圣地。按A-Z排列，既有具体地点条目（如吴哥窟、麦加、耶路撒冷圣殿山），也有类型条目（如朝圣、山岳崇拜、水源崇拜）。附有按宗教传统、按国家的双重索引，以及UNESCO世界遗产交叉索引。是宗教仪式空间领域图文最详实的工具书。
+    </p>
+    <div class="card-tags">
+      <span class="tag">全球覆盖</span>
+      <span class="tag">两卷本</span>
+      <span class="tag">按国家索引</span>
+      <span class="tag">按宗教索引</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍</span>
+      <span class="card-year">2013</span>
+    </div>
+    <h3>Architecture of the Sacred<br><small style="font-weight:300;font-size:0.85em">《神圣的建筑：空间、仪式与体验》</small></h3>
+    <div class="card-author">Bonna D. Wescoat &amp; Robert G. Ousterhout（剑桥大学出版社）</div>
+    <div class="card-purpose">目的：研究建筑如何把仪式转化为空间体验</div>
+    <p>
+      由多位专家撰写，聚焦古希腊到拜占庭时期的神圣建筑。核心命题：建筑不只是仪式的容器，它本身是仪式过程的主动参与者——光线、比例、材质、入口序列共同构建"神圣体验"。对万神庙、Hagia Sophia、希腊神庙、早期基督教教堂都有详细案例分析。学术严谨，图版质量高。
+    </p>
+    <div class="card-tags">
+      <span class="tag">建筑现象学</span>
+      <span class="tag">古代地中海</span>
+      <span class="tag">空间体验</span>
+      <span class="tag">剑桥学术</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍</span>
+      <span class="card-year">2002</span>
+    </div>
+    <h3>Sacred Architecture<br><small style="font-weight:300;font-size:0.85em">《神圣建筑》</small></h3>
+    <div class="card-author">Caroline Humphrey &amp; Piers Vitebsky</div>
+    <div class="card-purpose">目的：跨文化、图文并茂的入门全览</div>
+    <p>
+      从新石器时代迷宫到日本神社，从玛雅球场到希腊神庙，采用非宗教立场的人类学视角，以彩色图版为主，文字简练。跨越文化与时代，非常适合作为视觉索引来使用——先看图找到感兴趣的空间，再深入查其他资料。可读性最高，学术性相对较低。
+    </p>
+    <div class="card-tags">
+      <span class="tag">图文并茂</span>
+      <span class="tag">跨文化</span>
+      <span class="tag">入门首选</span>
+      <span class="tag">人类学视角</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type journal">期刊 / 网站</span>
+      <span class="card-year">1998年创刊</span>
+    </div>
+    <h3>Sacred Architecture Journal</h3>
+    <div class="card-author">Institute for Sacred Architecture（美国圣母大学）</div>
+    <div class="card-purpose">目的：当代神圣建筑设计的学术讨论平台</div>
+    <p>
+      美国圣母大学主办的专业期刊，聚焦当代宗教建筑设计（以天主教为主但不限于此）。内容包括建筑史分析、设计原则讨论、当代教堂项目评论。网站可免费浏览大量往期文章，期刊订阅极便宜（$9.5/年）。学术性与实践性并重，是建筑师和研究者都适用的资源。
+    </p>
+    <div class="card-tags">
+      <span class="tag">当代设计</span>
+      <span class="tag">同行评审</span>
+      <span class="tag">部分免费</span>
+    </div>
+    <a class="card-link" href="https://www.sacredarchitecture.org" target="_blank">sacredarchitecture.org →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type web">网站</span>
+    </div>
+    <h3>UNESCO World Heritage — Religious Sites</h3>
+    <div class="card-author">联合国教科文组织</div>
+    <div class="card-purpose">目的：全球公认"人类最高级别"宗教与文化空间的权威名录</div>
+    <p>
+      UNESCO世界遗产名录中宗教与文化类遗产是最权威的"全球仪式空间"数据库，可按国家、类型、年代筛选。每个条目都有详细说明，解释为何该空间对人类文明具有"突出普遍价值"（OUV）。万神庙、圣彼得广场、麦加（未列入但有记录）、天坛、布达拉宫均在其中。免费、权威、持续更新。
+    </p>
+    <div class="card-tags">
+      <span class="tag">权威名录</span>
+      <span class="tag">免费</span>
+      <span class="tag">持续更新</span>
+      <span class="tag">官方标准</span>
+    </div>
+    <a class="card-link" href="https://whc.unesco.org/en/list/?type=1" target="_blank">whc.unesco.org →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type web">网站 / 学术数据库</span>
+    </div>
+    <h3>MAVCOR Journal（耶鲁大学）</h3>
+    <div class="card-author">Center for the Study of Material and Visual Cultures of Religion, Yale</div>
+    <div class="card-purpose">目的：宗教物质文化与视觉文化的开放获取学术期刊</div>
+    <p>
+      耶鲁大学主办，开放获取（完全免费），专注于宗教的物质与视觉文化研究。涵盖神圣空间的图像志、宗教建筑的符号体系、仪式物品的功能等。比其他资源更偏向"视觉与物质"维度，对于理解仪式空间的象征语言（光、色、材质、图像）尤为有价值。
+    </p>
+    <div class="card-tags">
+      <span class="tag">开放获取</span>
+      <span class="tag">耶鲁出品</span>
+      <span class="tag">视觉文化</span>
+      <span class="tag">同行评审</span>
+    </div>
+    <a class="card-link" href="https://mavcor.yale.edu" target="_blank">mavcor.yale.edu →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type x">X 账号</span>
+    </div>
+    <h3>@ArchDaily</h3>
+    <div class="card-author">ArchDaily 建筑媒体</div>
+    <div class="card-purpose">目的：当代神圣建筑项目的最大图文报道平台</div>
+    <p>
+      全球最大建筑媒体，X上关注者超百万。定期发布全球新落成神圣空间、议会建筑、纪念性建筑的图文报道，有完整图纸、剖面图和设计说明。不是学术资源，但是追踪"当代仪式空间设计"最高效的图像来源，适合作为视觉灵感库。
+    </p>
+    <div class="card-tags">
+      <span class="tag">图像丰富</span>
+      <span class="tag">当代项目</span>
+      <span class="tag">高频更新</span>
+    </div>
+    <a class="card-link" href="https://x.com/archdaily" target="_blank">@archdaily →</a>
+  </div>
+
+</div>
+
+
+<div class="divider"><span class="divider-mark">✦</span></div>
+
+
+<!-- ═══════════════════════════════════════
+     PART 3: 宇宙中心象征学
+══════════════════════════════════════════ -->
+
+<div class="section-header">
+  <span class="section-label">Part 03</span>
+  <div class="section-line"></div>
+</div>
+<div class="section-title">宇宙中心象征学 — Axis Mundi & Cosmological Centers</div>
+
+<div class="note-box">
+  <div class="note-box-inner">
+    <strong>说明：</strong>这一维度研究的是为什么人类文明会建造"中心空间"——从苏美尔的金字形神塔到吴哥窟再到天安门广场，背后有一个共同的象征逻辑。这是理解前两部分（政治 + 宗教空间）深层原因的理论框架。
+  </div>
+</div>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍</span>
+      <span class="card-year">1949</span>
+    </div>
+    <h3>Patterns in Comparative Religion<br><small style="font-weight:300;font-size:0.85em">《比较宗教的形态》</small></h3>
+    <div class="card-author">Mircea Eliade</div>
+    <div class="card-purpose">目的：系统梳理"宇宙中心"概念在各文明中的表现</div>
+    <p>
+      Eliade最具学术价值的著作之一。第367-387页专论"世界中心"（Center of the World），第265-303页论"宇宙树"作为Axis Mundi的表现。对中国昆仑山、印度须弥山、北欧世界树、苏美尔神塔都有系统比较。是从象征学理解天坛、人民大会堂等中国礼制空间的必读背景书。
+    </p>
+    <div class="card-tags">
+      <span class="tag">比较神话</span>
+      <span class="tag">象征学</span>
+      <span class="tag">宇宙中心</span>
+      <span class="tag">跨文明</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type book">书籍</span>
+      <span class="card-year">2016</span>
+    </div>
+    <h3>Rituals and Walls: The Architecture of Sacred Space</h3>
+    <div class="card-author">Pier Vittorio Aureli &amp; Maria Sheherazade Giudici（AA Publications）</div>
+    <div class="card-purpose">目的：从政治与意识形态角度重新解读神圣空间</div>
+    <p>
+      伦敦建筑联盟（AA）出版，这本书最特别之处在于：它把"神圣空间"与政治权力直接挂钩，论证宗教仪式空间和国家议事空间在设计逻辑上有共同的权力结构。包含从斯特拉斯堡多信仰学校到中国西安节日礼堂等真实设计案例分析，是连接你问题中"宗教"与"政治"两条线的最好桥梁。
+    </p>
+    <div class="card-tags">
+      <span class="tag">政治与宗教交叉</span>
+      <span class="tag">当代设计</span>
+      <span class="tag">AA出版</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type web">网站</span>
+    </div>
+    <h3>Ancient Origins — Axis Mundi</h3>
+    <div class="card-author">Ancient Origins</div>
+    <div class="card-purpose">目的：Axis Mundi概念的图文科普，跨文明案例浏览</div>
+    <p>
+      面向大众的考古与文明史网站，有一个专门的Axis Mundi专题，收录了吴哥窟、须弥山、昆仑山、玛雅金字塔、齐古拉特等大量案例，配图丰富，适合快速浏览各文明的"宇宙中心"建筑类型。学术性不高，但是很好的视觉入口。
+    </p>
+    <div class="card-tags">
+      <span class="tag">图文科普</span>
+      <span class="tag">跨文明</span>
+      <span class="tag">免费</span>
+    </div>
+    <a class="card-link" href="https://www.ancient-origins.net/myths-legends/axis-mundi-sacred-sites-where-heaven-meets-earth-009464" target="_blank">ancient-origins.net →</a>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type x">X 账号</span>
+    </div>
+    <h3>@HolySpacesBook</h3>
+    <div class="card-author">Richard Kieckhefer（西北大学宗教学教授）</div>
+    <div class="card-purpose">目的：神圣空间建筑现象学的学术讨论</div>
+    <p>
+      《Theology in Stone》（石头里的神学）作者，专注于研究建筑空间如何在身体感知层面产生"神圣感"。活跃度有限，但发布的内容质量高，经常讨论现象学与建筑设计的交叉议题。适合对"为什么进入万神庙或天坛会产生特定身体感受"这类问题感兴趣的人。
+    </p>
+    <div class="card-tags">
+      <span class="tag">现象学</span>
+      <span class="tag">学术</span>
+      <span class="tag">低频高质</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-meta">
+      <span class="card-type x">X 账号</span>
+    </div>
+    <h3>@UNESCO_WHC</h3>
+    <div class="card-author">UNESCO World Heritage Centre</div>
+    <div class="card-purpose">目的：全球最高级别仪式空间的官方动态</div>
+    <p>
+      UNESCO世界遗产中心官方X账号。定期发布新增遗产、濒危遗产、重要纪念日的内容，配有高质量图片。关注这个账号等于在X上建立了一个"全球最高级别文化与宗教空间"的持续信息流。内容权威，图像质量高，更新频率稳定。
+    </p>
+    <div class="card-tags">
+      <span class="tag">官方权威</span>
+      <span class="tag">图像高质</span>
+      <span class="tag">持续更新</span>
+    </div>
+    <a class="card-link" href="https://x.com/UNESCO_WHC" target="_blank">@UNESCO_WHC →</a>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     OVERVIEW TABLE
+══════════════════════════════════════════ -->
+
+<div class="divider"><span class="divider-mark">✦</span></div>
+
+<div class="section-header">
+  <span class="section-label">Overview</span>
+  <div class="section-line"></div>
+</div>
+<div class="section-title">阅读路径建议</div>
+
+<div class="note-box">
+  <div class="note-box-inner">
+    <strong>如果只读三本：</strong>① Eliade《神圣与世俗》（理论基础）→ ② XML《Parliament》（政治空间全集）→ ③ Brockman《Encyclopedia of Sacred Places》（宗教空间全集）<br><br>
+    <strong>如果只看两个网站：</strong>① UNESCO世界遗产库（权威名录）→ ② parliamentbook.com（360°议会厅）<br><br>
+    <strong>如果只在X上关注两个：</strong>① @UNESCO_WHC（权威图像流）→ ② @ArchDaily（当代设计追踪）
+  </div>
+</div>
+
+<footer>
+  整理于 2026年6月 · 资源涵盖书籍、学术期刊、数据库网站及 X 账号<br>
+  <a href="#">仪式空间 · 议事空间 · 宇宙中心</a>
+</footer>
+
+</body>
+</html>
